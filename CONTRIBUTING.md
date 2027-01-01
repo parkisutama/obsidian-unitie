@@ -14,7 +14,7 @@ Agents follow [AGENTS.md](AGENTS.md).
 
 ## Setup
 
-Use Node.js 24 and pnpm 12.10.1. Run commands from the folder containing `manifest.json`.
+Use the Node.js version in `.node-version` and the pnpm version in `package.json` (`packageManager`). Run commands from the folder containing `manifest.json`.
 In a standalone checkout run `pnpm install --frozen-lockfile`.
 The pinned Husky checks for a local `.git` before installing hooks.
 In a nested source folder use `pnpm install --ignore-scripts --frozen-lockfile` and run the checks manually.
@@ -54,7 +54,7 @@ Check command IDs, settings, property semantics, generated files, CSS, minimum a
 ## Commits and pull requests
 
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) with these types: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `ci`, `chore`, `revert`. A hook checks the message, and CI checks it again.
-- Work on a short-lived branch and open a pull request. `main` accepts changes only through a pull request with green checks.
+- Follow [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow). Work on a short-lived branch, open a pull request and respond to review. `main` accepts changes only through a pull request with green checks.
 - Pull requests are squash-merged, so the **pull request title** becomes the commit on `main`. Write it as a Conventional Commit: `feat` and `fix` appear in the changelog and decide the next version.
 - The pre-commit hook runs `pnpm run check`. Run `pnpm run verify` before pushing; CI runs the same command.
 - Review comments use [Conventional Comments](https://conventionalcomments.org/) labels such as `issue`, `suggestion`, `question`, and `nitpick`.

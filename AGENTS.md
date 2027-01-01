@@ -1,5 +1,7 @@
 # Unitie · koordinasi subagen
 
+Use the [Univeritas engineering standard](https://github.com/parkisutama/obsidian-univeritas/blob/main/docs/obsidian-plugin-engineering-standard.md) for shared tooling, quality gates and releases. Follow the local rules below for product constraints and contributor responsibilities.
+
 Untuk pelaksanaan [rencana Unitie](tasks/plan.md), gunakan [daftar tugas](tasks/todo.md) sebagai sumber status. Koordinator aktif menjalankan pengalihan berikut tanpa menunggu instruksi ulang. Aturan ini berlaku pada pekerjaan agen, bukan pada plugin yang dipasang pengguna.
 
 ## Urutan model per peran
@@ -67,3 +69,10 @@ Releases follow the workspace engineering standard. The human release gate is me
     4. Leave `Decision: pending`. Only the maintainer sets `approved`.
 - When `minAppVersion` changes, add `"<next version>": "<new minAppVersion>"` to `versions.json` in the Release PR. `pnpm run verify` fails until it is there.
 - A patch release needs no release record; the Release PR description is enough.
+
+## Development routing
+
+For development, audit and review requests, use the local stage and prompt map in `skills/univeritas-route/SKILL.md`.
+Choose one method from the requested outcome and existing evidence. Preserve this plugin's constraints.
+For shared tooling changes and outstanding findings, consult the [Univeritas quality roadmap](https://github.com/parkisutama/obsidian-univeritas/blob/main/docs/quality-roadmap.md#repository-handoff).
+Respect explicit limits such as “review saja”. A prompt cue does not authorize merging, publishing or recording an owner's decision.

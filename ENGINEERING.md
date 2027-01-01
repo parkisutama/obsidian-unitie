@@ -2,6 +2,8 @@
 
 Edisi 1.0.0 · 21 Desember 2026 · Usulan untuk diadopsi
 
+> **Status untuk Unitie.** Dokumen ini adalah usulan lintas proyek. Ikuti [Univeritas engineering standard](https://github.com/parkisutama/obsidian-univeritas/blob/main/docs/obsidian-plugin-engineering-standard.md) dan [panduan kontribusi](CONTRIBUTING.md). Unitie memakai Release PR sebagai daftar perubahan yang belum dirilis dan tag tanpa awalan `v`. Contoh serta ketentuan persetujuan dalam usulan ini tidak memberi kewenangan tambahan.
+
 Panduan lintas bahasa untuk manusia dan agen. Gunakan GitHub Flow untuk mengintegrasikan perubahan. Putuskan kelayakan rilis dan penerapan secara terpisah.
 
 ## 01 Alur kerja dalam satu halaman

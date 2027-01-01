@@ -23,3 +23,5 @@ These tools are GPL-3.0-only, copyright 2026 Parkis Utama.
 The development references in [skills](skills/README.md) stay out of the release.
 Their original licenses and notices apply, including the [Caveman notice](skills/caveman/NOTICE).
 The Obsidian and JSON Canvas references credit [Steph Ango](https://github.com/kepano/obsidian-skills/blob/main/LICENSE), copyright 2026, under the [MIT license](LICENSES/MIT.txt).
+
+The [Markdown portability guide](skills/markdown-writing-portability/LICENSE) adapts Parkis Utama's MIT-licensed Development Playbook skill (2026-09-16). The local copy adds vault-specific timestamp examples and reference metadata.
