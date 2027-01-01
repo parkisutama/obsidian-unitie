@@ -10,4 +10,4 @@
 - **Hasil:** standar dan jalur rilis sudah digabung. Dua agen Sonnet membereskan temuan TypeScript ketat dan Biome, dan satu agen menambah tes penyimpanan serta dokumentasi.
 - **Verifikasi 1 Januari 2027:** typecheck, Biome, ESLint, 568 tes, cakupan, build, artefak, dan kesesuaian lolos. Cakupan: pernyataan 91,46%, cabang 84,42%, fungsi 92,4%, baris 93,61%.
 - **Belum lolos di salinan kerja lokal:** `lint:md` menemukan tautan ke `keterlacakan.md` yang tidak ada, di `spesifikasi-knowledge-management-action-system.md:843`. Berkas itu milik pengguna dan tidak dilacak Git.
-- **Langkah berikutnya:** keputusan pengguna untuk membuat repo `parkisutama/obsidian-unitie`, lalu ikuti [panduan pemisahan](../../docs/unitie-extraction.md). Alur rilis belum pernah dijalankan di GitHub.
+- **Langkah berikutnya:** keputusan pengguna untuk membuat repo `parkisutama/obsidian-unitie`, lalu ikuti [panduan pemisahan](https://github.com/parkisutama/obsidian-univeritas/blob/main/docs/unitie-extraction.md). Alur rilis belum pernah dijalankan di GitHub.
