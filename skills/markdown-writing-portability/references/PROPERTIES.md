@@ -9,11 +9,9 @@ modified: 2026-09-23T22:34
 Read this file when you need the full list of YAML property types,
 Obsidian-specific property keys, or guidance on what survives export.
 
-> **Timestamp format note:** this vault uses `YYYY-MM-DDTHH:mm`
-> (no seconds, no UTC offset) as its established convention — see
-> `AGENTS.md` and the note at the top of `../SKILL.md`. The examples below
-> follow that convention rather than the offset-bearing format some other
-> deployments of this skill recommend.
+> **Scope.** Examples use a vault with minute precision and local time.
+> Follow the target vault's conventions for notes. Repository documentation
+> follows its own profile, including timestamps with offsets in Univeritas.
 
 ---
 
@@ -93,8 +91,7 @@ related: other-note.md
 
 Obsidian's default UI writes timestamps as `2024-01-15T14:30:00`
 (with seconds). The Obsidian Linter `yaml-timestamp` rule normalizes
-these to `YYYY-MM-DDTHH:mm` (without seconds). This vault's Linter is
-configured for that normalized format — use it for consistency.
+these to `YYYY-MM-DDTHH:mm` (without seconds). Use this format only where the vault requires it.
 
 ---
 
