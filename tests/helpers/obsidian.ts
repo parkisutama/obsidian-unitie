@@ -107,3 +107,50 @@ export class Notice {
 		Notice.messages.push(message);
 	}
 }
+
+export class MarkdownView {
+	file: TFile | null = null;
+	editor: unknown;
+}
+
+export class PluginSettingTab {
+	containerEl = new ElementStub();
+	constructor(readonly app: unknown) {}
+}
+
+/** Records registrations and, as in Obsidian, undoes them in reverse order on unload. */
+export class Plugin {
+	commands: { id: string; callback?(): void; editorCallback?(...args: unknown[]): void }[] = [];
+	tabs: PluginSettingTab[] = [];
+	protocols: string[] = [];
+	saved: unknown[] = [];
+	private cleanups: (() => void)[] = [];
+	constructor(
+		readonly app: { loadData(): Promise<unknown> },
+		readonly manifest: unknown,
+	) {}
+	loadData(): Promise<unknown> {
+		return this.app.loadData();
+	}
+	async saveData(data: unknown): Promise<void> {
+		this.saved.push(data);
+	}
+	addCommand(command: Plugin["commands"][number]): void {
+		this.commands.push(command);
+	}
+	addSettingTab(tab: PluginSettingTab): void {
+		this.tabs.push(tab);
+	}
+	registerObsidianProtocolHandler(action: string): void {
+		this.protocols.push(action);
+	}
+	register(cleanup: () => void): void {
+		this.cleanups.push(cleanup);
+	}
+	registerEvent(ref: { off(): void }): void {
+		this.register(() => ref.off());
+	}
+	unload(): void {
+		for (const cleanup of this.cleanups.splice(0).reverse()) cleanup();
+	}
+}

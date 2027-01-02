@@ -152,7 +152,9 @@ export default class UnitiePlugin extends Plugin {
 		this.values = values;
 		const bases = createBasesDecorator(this.app, () => this.readDictionary());
 		this.bases = bases;
+		let unloaded = false;
 		this.register(() => {
+			unloaded = true;
 			values.destroy();
 			bases.destroy();
 		});
@@ -177,6 +179,8 @@ export default class UnitiePlugin extends Plugin {
 		])
 			this.registerEvent(event);
 		workspace.onLayoutReady(() => {
+			// Obsidian still runs this when the plugin was disabled during startup.
+			if (unloaded) return;
 			this.startIcons();
 			void values.reload();
 			void bases.reload();
