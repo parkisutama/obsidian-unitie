@@ -21,19 +21,19 @@ owner: Parkis Utama
 
 ## Progress
 
-Updated 2027-01-02 on `fix/q3d-lifecycle-and-values`, based on `316fce8`. The changes are uncommitted. The maintainer asked to continue this plan. Review of the resulting PR remains the G2 decision.
+Updated 2027-01-02 on `fix/q3d-lifecycle-and-values`, based on `316fce8`. Each fix has its own local commit. The maintainer approved this plan on 2027-01-02, including the three lint exceptions in Task 3. Nothing is pushed.
 
 | Task | Register | Depends on | State |
 | --- | --- | --- | --- |
 | 1 Shared baseline | T65 | Univeritas baseline on its `main` | Waiting for the maintainer. The roadmap is not on the Univeritas `main` yet, so links from `AGENTS.md` would break |
-| 2 Stop work after unload | T66 | None | Implemented, all local gates pass |
-| 3 Unsafe values and callbacks | T67 | None | Implemented, all local gates pass. Exception review and popout check open |
-| 4 Coverage floors | T68 | Tasks 2, 3 and 7 | Implemented, all local gates pass. Hosted CI open |
-| 5 Native acceptance | T69 | Tasks 1 to 4 and 7 | Not started, maintainer |
+| 2 Stop work after unload | T66 | None | Done in `1e51900`. Confirmed natively against the released 0.0.1 |
+| 3 Unsafe values and callbacks | T67 | None | Done in `e538256`. Exceptions approved, popout check passed on 1.16.3 |
+| 4 Coverage floors | T68 | Tasks 2, 3 and 7 | Committed in `401c91c`. Hosted CI open |
+| 5 Native acceptance | T69 | Tasks 1 to 4 and 7 | Partly done on desktop 1.16.3, see [QA](../../qa.md). 1.14.4 and mobile open |
 | 6 Release controls | T70 | None for the ruleset | Not started, maintainer |
-| 7 Vault write boundary | T71 | None | Implemented, all local gates pass |
+| 7 Vault write boundary | T71 | None | Done in `4640102` |
 
-| Measure, Node 24.24.0 on Linux | `316fce8` | Working tree |
+| Measure, Node 24.24.0 on Linux | `316fce8` | `44d8702` |
 | --- | --- | --- |
 | Tests | 679 | 690 |
 | Coverage, statements / branches / functions / lines | 91.15 / 84.27 / 91.98 / 93.38 | 92.33 / 84.99 / 93.67 / 94.4 |
@@ -189,7 +189,7 @@ Findings that name only other plugins (Q3a–c, TMP-07, COV-01, COV-02) are out 
 | `ObjectLinkPicker.ts:151`, `ObjectTrigger.ts:51` | Deprecated `activeLeaf` | Use `getActiveViewOfType(MarkdownView)`. |
 | `Markdown.ts:23` | Control characters in a regex | **Exception.** Removing them from file names is the purpose. Biome already has a reasoned suppression. |
 | `Draft.ts:200` | Deprecated `keyCode` | **Exception.** Code 229 detects an IME Enter when `isComposing` is already false. `tests/value-page.test.ts:444` covers it. |
-| `Settings.ts:22` | `prefer-setting-definitions` | **Exception for the maintainer to confirm.** The tab is a multi-page editor. Its content stays out of Obsidian's settings search. Review again when the minimum app changes. |
+| `Settings.ts:22` | `prefer-setting-definitions` | **Exception, approved by the maintainer 2027-01-02.** The tab is a multi-page editor. Its content stays out of Obsidian's settings search. Review again when the minimum app changes. |
 
 - **Step 1: Write failing tests.**
   - `shows the content of an invalid progress value`: `progressValue({ a: 1 })` equals `{ kind: "invalid", raw: '{"a":1}' }`, and `progressValue([1, 2])` has `raw` `"1, 2"`.

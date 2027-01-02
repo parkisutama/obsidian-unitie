@@ -222,3 +222,22 @@ Checked on desktop Obsidian 1.16.2 with an isolated profile and synthetic vault,
 - **Caveat:** after resizing the open Map from desktop width to 320 px, the previous center left both markers outside the viewport until **Fit markers** was clicked. Icon resolution itself remained correct.
 
 Not checked: Obsidian 1.14.4 desktop, mobile, Unimian Map in a popout window, and a screen reader.
+
+## Quality roadmap fixes (T66, T67, T71)
+
+Checked on desktop Obsidian 1.16.3 in Univault, 2 January 2027, with synthetic notes that were moved to Trash afterwards. Build of `44d8702`, installed with `pnpm run deploy`. Another session used the same vault at the time.
+
+| Check | Result |
+| --- | --- |
+| Deploy | Passed: the three installed files match `dist/` |
+| Disable Unitie while its layout callback is still queued, then run the callback | Passed: Unitie leaves no vault listener. The released 0.0.1 leaves one each for create, modify, delete and rename |
+| Disable and enable again | Passed: one listener per event while enabled, none of its own after disabling |
+| Object trigger in the main window and in a popout | Passed: the picker opens in the editor's window and the link lands in that editor |
+| **Set property value** in the main window | Passed: `status` is written. An unknown key, a nested value and the body are unchanged |
+| Dictionary file | Unchanged, same hash before and after |
+
+The queued callback was simulated by holding Obsidian's layout queue open. A real slow start was not timed.
+In a first combined run the value picker was not found in the main window while a popout was still open. It passed when run alone. The cause was not confirmed.
+Obsidian logged one `onDelete` error from its own code during the runs. It did not recur in the second run and names no plugin.
+
+Not checked: Obsidian 1.14.4, a mobile device, a screen reader, both themes, Bases badges, package import and guide regeneration for this build.
