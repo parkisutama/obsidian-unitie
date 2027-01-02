@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript 6, Obsidian 1.14 API, esbuild, Vitest 5. No new dependencies.
 
-**Spec:** `obsidian-unitie/docs/superpowers/specs/2027-01-01-workspace-redesign-design.md`
+**Spec:** [Workspace redesign](spec.md)
 
 ## Global Constraints
 

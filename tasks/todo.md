@@ -1,6 +1,6 @@
 # Unitie MVP · daftar tugas
 
-Ikuti [rencana](plan.md) dan [U01–U13](../Unitie.md). Gunakan [urutan model dan pemulihan](../AGENTS.md) untuk setiap peran. K = integrasi, R = peninjauan, L = implementasi, F = contoh dan tes. Jalur relatif terhadap src/ kecuali yang diawali ./ dari root plugin. Untuk setiap modul TypeScript logika, sertakan tes senama di tests/ dan jalankan `pnpm exec vitest run <nama>`. Pada setiap akhir tahap jalankan `pnpm typecheck`, `pnpm test`, `pnpm build` dan skenario UI tahap tersebut. Catat hasil sebelum mencentang.
+Ikuti [rencana](../docs/specs/product/plan.md) dan [U01–U13](../Unitie.md). Gunakan [urutan model dan pemulihan](../AGENTS.md) untuk setiap peran. K = integrasi, R = peninjauan, L = implementasi, F = contoh dan tes. Jalur relatif terhadap src/ kecuali yang diawali ./ dari root plugin. Untuk setiap modul TypeScript logika, sertakan tes senama di tests/ dan jalankan `pnpm exec vitest run <nama>`. Pada setiap akhir tahap jalankan `pnpm typecheck`, `pnpm test`, `pnpm build` dan skenario UI tahap tersebut. Catat hasil sebelum mencentang.
 
 ## Fondasi
 
@@ -66,7 +66,7 @@ Ikuti [rencana](plan.md) dan [U01–U13](../Unitie.md). Gunakan [urutan model da
 
 ## Desain ulang ruang kerja
 
-Ikuti [rencana](../docs/superpowers/plans/2027-01-01-workspace-redesign.md). Implementasi L oleh Claude Sonnet, tinjauan R per tugas oleh Claude Sonnet, tinjauan akhir oleh Claude Opus.
+Ikuti [rencana](../docs/specs/workspace-redesign/plan.md). Implementasi L oleh Claude Sonnet, tinjauan R per tugas oleh Claude Sonnet, tinjauan akhir oleh Claude Opus.
 
 - [x] T29 Kerangka, rute, sidebar
 - [x] T30 Baris daftar dan Overview
@@ -87,7 +87,7 @@ Ikuti [rencana](../docs/superpowers/plans/2027-01-01-workspace-redesign.md). Imp
 
 ## 8 · Kesenjangan esensial Objects dan Pretty Properties
 
-Ikuti [rencana tahap 8](plan.md#tahap-8--kesenjangan-esensial-objects-dan-pretty-properties). Property Presets berada di luar tahap ini.
+Ikuti [rencana tahap 8](../docs/specs/product/plan.md#tahap-8--kesenjangan-esensial-objects-dan-pretty-properties). Property Presets berada di luar tahap ini.
 
 - [x] T44 · L · T15,T39 · Tautkan objek yang sudah ada dari editor.
 - [x] T45 · K · T44,T40 · Buat objek dari editor dan sisipkan tautan setelah berhasil.

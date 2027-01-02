@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript, Obsidian 1.14.4 API, Vitest, happy-dom.
 
-**Spec:** [Icon property design](../specs/2027-01-01-icon-property-design.md)
+**Spec:** [Icon property design](spec.md)
 
 ## Global Constraints
 

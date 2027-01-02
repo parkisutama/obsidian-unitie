@@ -1,6 +1,6 @@
 # Rencana implementasi Unitie
 
-Dasar kerja 5e75af7 dan [spesifikasi lokal 0.2](../Unitie.md). Urutan produk telah disetujui. Rancangan teknis ini untuk ditinjau sebelum implementasi. [Daftar tugas](todo.md) memuat batas berkas, dependensi dan bukti tiap pekerjaan.
+Dasar kerja 5e75af7 dan [spesifikasi lokal 0.2](../../../Unitie.md). Urutan produk telah disetujui. Rancangan teknis ini untuk ditinjau sebelum implementasi. [Daftar tugas](../../../tasks/todo.md) memuat batas berkas, dependensi dan bukti tiap pekerjaan.
 
 ## Hasil pertama yang dapat dipakai
 
@@ -29,7 +29,7 @@ Setelah tahap 3, buat Project dan Task di tab Unitie, gunakan satu Status, beri 
 
 ## Pembagian kerja
 
-Koordinator Codex memegang kontrak, main.ts, konfigurasi build, integrasi dan verifikasi akhir. Opus meninjau keputusan mahal dan risiko kehilangan data. Agen Codex ringan mengerjakan fungsi murni dan UI terbatas. OpenCode Free menangani contoh sintetis, tes dan dokumentasi. Jangan kirim isi vault atau kredensial ke penyedia. Cek ketersediaan model sebelum penugasan. Saat kuota, konteks atau layanan habis, ikuti [prosedur pengalihan otomatis](../AGENTS.md). Setiap peran punya cadangan lintas penyedia. Kode di daftar tugas menunjuk peran sehingga penggantian model tidak mengubah pemilik pekerjaan atau kriteria lulus.
+Koordinator Codex memegang kontrak, main.ts, konfigurasi build, integrasi dan verifikasi akhir. Opus meninjau keputusan mahal dan risiko kehilangan data. Agen Codex ringan mengerjakan fungsi murni dan UI terbatas. OpenCode Free menangani contoh sintetis, tes dan dokumentasi. Jangan kirim isi vault atau kredensial ke penyedia. Cek ketersediaan model sebelum penugasan. Saat kuota, konteks atau layanan habis, ikuti [prosedur pengalihan otomatis](../../../AGENTS.md). Setiap peran punya cadangan lintas penyedia. Kode di daftar tugas menunjuk peran sehingga penggantian model tidak mengubah pemilik pekerjaan atau kriteria lulus.
 
 Urutan tahap tetap. Setelah kontrak masukan dan keluaran dibekukan, pasangan T05/T06, T08/T09, T11/T12, T15/T16, T18/T19, T21/T22 dan T25/T26 dapat berjalan paralel. Setiap agen menerima satu tugas, menulis hanya berkas miliknya dan melaporkan hasil uji. Koordinator menyatukan hasil sebelum tugas berikutnya. Jika kontrak berubah, hentikan pekerjaan yang bergantung padanya sampai contoh bersama lulus.
 
@@ -41,7 +41,7 @@ Opus menyarankan membekukan kontrak sebelum pekerjaan paralel, membatasi dua jal
 
 ## Tahap 8 · Kesenjangan esensial Objects dan Pretty Properties
 
-Dasar tahap ini adalah [analisis kesenjangan fitur](../docs/feature-gap-analysis.md). Tujuannya agar pengguna dapat menautkan atau membuat objek sambil menulis, serta membaca metadata catatan dengan lebih mudah. Cakupan tahap ini adalah Objects dan Pretty Properties. Autocomplete YAML, preset lintas tipe, dan migrasi Property Presets berada di luar tahap ini.
+Dasar tahap ini adalah [analisis kesenjangan fitur](../../feature-gap-analysis.md). Tujuannya agar pengguna dapat menautkan atau membuat objek sambil menulis, serta membaca metadata catatan dengan lebih mudah. Cakupan tahap ini adalah Objects dan Pretty Properties. Autocomplete YAML, preset lintas tipe, dan migrasi Property Presets berada di luar tahap ini.
 
 ### Hasil dan batas cakupan
 
@@ -125,4 +125,4 @@ Dasar tahap ini adalah [analisis kesenjangan fitur](../docs/feature-gap-analysis
 2. **Setelah T47.** Uji folder bawaan dan alur lengkap dari teks pemicu sampai tautan. T46 dan T47 dapat disusun berurutan bila menyentuh alur pembuatan yang sama.
 3. **Setelah T50.** Uji ketiga fitur tampilan pada tema terang/gelap serta Live Preview, Reading view, dan panel properti. Bandingkan isi YAML sebelum dan setelah uji tampilan, dan periksa data di Bases dengan Unitie dinonaktifkan.
 
-Setiap titik pemeriksaan menjalankan pnpm typecheck, pnpm test, dan pnpm build. Catat hasil di [QA Unitie](../docs/qa.md) dan status di [daftar tugas](todo.md). Jalur Objects dan Pretty Properties dapat berjalan paralel bila batas berkas terpisah. Koordinator mengintegrasikan perubahan pada main.ts, model atau penyimpanan, dan pengaturan bersama secara berurutan. Ikuti [prosedur serah terima](../AGENTS.md) saat mulai mendelegasikan.
+Setiap titik pemeriksaan menjalankan pnpm typecheck, pnpm test, dan pnpm build. Catat hasil di [QA Unitie](../../qa.md) dan status di [daftar tugas](../../../tasks/todo.md). Jalur Objects dan Pretty Properties dapat berjalan paralel bila batas berkas terpisah. Koordinator mengintegrasikan perubahan pada main.ts, model atau penyimpanan, dan pengaturan bersama secara berurutan. Ikuti [prosedur serah terima](../../../AGENTS.md) saat mulai mendelegasikan.
