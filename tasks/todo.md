@@ -126,3 +126,15 @@ Lihat [handover dan kriteria penerimaan](handoff-T53.md). [Bukti dan keterbatasa
 
 - [x] T63 · Editor ikon dan pemilih nilai pada catatan (`3be791d`, `cdd523a`; merged `a60482d`; 679 tes gabungan lulus). [Serah terima](handoff-T63.md).
 - [x] T64 · Sanitasi SVG dan registrasi ikon dari folder vault (`fc3774f`, `0171214`; merged `da1c6f1`; 679 tes Unitie dan 1227 tes Unimian lulus; QA Obsidian 1.16.2 tercatat, 1.14.4/mobile/popout/pembaca layar belum). [Serah terima](handoff-T64.md).
+
+## 12 · Roadmap kualitas Univeritas
+
+Ikuti [rencana kualitas](../docs/specs/quality-roadmap/plan.md). Kode T66–T68 dan T71 ada di cabang `fix/q3d-lifecycle-and-values`, belum di-commit.
+
+- [ ] T65 · Maintainer · Integrasikan standar bersama ke `main` dan putuskan PR Dependabot #3.
+- [x] T66 · K · Q3d · Hentikan pemuatan ikon sesudah Unitie dinonaktifkan. Uji regresi gagal dengan 4 listener sebelum perbaikan. Seluruh gate lokal lulus.
+- [ ] T67 · K · T66 · Q3d · Nilai dan callback tidak aman. Kode selesai dan gate lokal lulus. Menunggu tinjauan tiga pengecualian dan uji popout.
+- [ ] T68 · K · T66,T67,T71 · Naikkan batas cakupan menjadi 92/84/93/94. Gate lokal lulus. Menunggu CI.
+- [ ] T69 · Maintainer · T65–T68,T71 · Uji native pada 1.14.4: desktop, popout dan seluler.
+- [ ] T70 · Maintainer · Pasang ruleset tag dan perbarui register Univeritas.
+- [x] T71 · K · Semua penulisan frontmatter lewat `platform/Frontmatter.ts`, dijaga `tests/architecture.test.ts`. Uji gagal pada dua berkas UI sebelum perbaikan. Seluruh gate lokal lulus.
