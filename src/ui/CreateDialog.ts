@@ -5,6 +5,7 @@ import { type App, Modal, parseYaml, stringifyYaml, type TFile, TFolder } from "
 import { composeNote, ensuredProperties, ensureFrontmatter } from "../domain/Compose";
 import type { Dictionary, ObjectDefinition } from "../domain/Model";
 import { assertFree, createNote, noteTarget } from "../platform/CreateNote";
+import { updateFrontmatter } from "../platform/Frontmatter";
 import { createFromTemplate, templateFile, templaterAvailable } from "../platform/Templater";
 import { suggestFolders } from "./FolderSuggest";
 import type { PageContext } from "./routes";
@@ -166,8 +167,8 @@ export function renderCreateDialog(
 		}
 		let differs: string[] = [];
 		try {
-			await app.fileManager.processFrontMatter(file, (frontmatter) => {
-				differs = ensureFrontmatter(dictionary, definition, frontmatter as Record<string, unknown>);
+			await updateFrontmatter(app, file, (frontmatter) => {
+				differs = ensureFrontmatter(dictionary, definition, frontmatter);
 			});
 		} catch (error) {
 			throw new Error(
