@@ -5,6 +5,14 @@ import type { PropertyDefinition, ValueOption } from "./Model";
 
 const fold = (key: string): string => key.normalize("NFC").toLowerCase();
 
+/** A note value as text, whatever it holds. */
+export function displayValue(value: unknown): string {
+	if (Array.isArray(value)) return value.map(displayValue).join(", ");
+	return typeof value === "object" && value !== null
+		? JSON.stringify(value)
+		: String(value).normalize("NFC");
+}
+
 /** Only these hold options as Obsidian edits them. */
 export function pickable(property: PropertyDefinition): boolean {
 	return property.storage === "text" || property.storage === "list" || property.storage === "tags";

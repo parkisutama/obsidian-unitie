@@ -80,6 +80,20 @@ describe("vault properties", () => {
 });
 
 describe("Obsidian property types", () => {
+	it("keeps the manager as receiver, and knows no types when it throws", () => {
+		const metadataTypeManager = {
+			all: { due: { name: "due", widget: "date" } } as object,
+			getAllProperties() {
+				return this.all;
+			},
+		};
+		expect(readPropertyTypes({ metadataTypeManager } as never).get("due")?.type).toBe("date");
+		metadataTypeManager.getAllProperties = () => {
+			throw new Error("changed");
+		};
+		expect(readPropertyTypes({ metadataTypeManager } as never).size).toBe(0);
+	});
+
 	it("reads names and widgets", () => {
 		const manager = {
 			getAllProperties() {

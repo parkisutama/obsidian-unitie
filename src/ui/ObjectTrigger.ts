@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Parkis Utama
 
-import type { App, Editor, EditorPosition, EventRef, MarkdownView } from "obsidian";
+import { type App, type Editor, type EditorPosition, type EventRef, MarkdownView } from "obsidian";
 import {
 	DEFAULT_OBJECT_TRIGGER,
 	type Dictionary,
@@ -48,7 +48,7 @@ export function registerObjectTrigger(
 			return;
 		}
 		if (opened.has(editor)) return;
-		const view = app.workspace.activeLeaf?.view as MarkdownView | undefined;
+		const view = app.workspace.getActiveViewOfType(MarkdownView);
 		if (!view || view.editor !== editor || view.file?.extension !== "md") return;
 		if ("editor" in info && info.editor && info.editor !== editor) return;
 		if ("file" in info && info.file && info.file !== view.file) return;

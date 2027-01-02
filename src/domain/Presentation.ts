@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Parkis Utama
 
 import type { BasesViewType, PropertyDateFormat, PropertyDefinition, ValueOption } from "./Model";
-import { entries, optionFor, pickable } from "./Values";
+import { displayValue, entries, optionFor, pickable } from "./Values";
 
 /** What the dictionary says about one stored value, whatever surface shows it. */
 export type PresentedValue =
@@ -54,7 +54,7 @@ export function progressValue(value: unknown): ProgressValue {
 			: typeof value === "string" && value.trim()
 				? Number(value)
 				: Number.NaN;
-	if (!Number.isFinite(number)) return { kind: "invalid", raw: String(value) };
+	if (!Number.isFinite(number)) return { kind: "invalid", raw: displayValue(value) };
 	if (number < 0 || number > 100) return { kind: "out-of-range", value: number };
 	return { kind: "valid", value: number };
 }

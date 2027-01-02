@@ -57,7 +57,7 @@ class Picker<T> extends FuzzySuggestModal<T> {
 	}
 
 	override open(): void {
-		openPicker = this;
+		openPicker = { close: () => this.close() };
 		super.open();
 	}
 

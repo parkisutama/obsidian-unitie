@@ -6,7 +6,7 @@ import {
 	type Editor,
 	type EditorPosition,
 	FuzzySuggestModal,
-	type MarkdownView,
+	MarkdownView,
 	type TFile,
 } from "obsidian";
 import type { Dictionary, ObjectDefinition } from "../domain/Model";
@@ -148,7 +148,7 @@ function bindAbort(modal: { close(): void }, signal?: AbortSignal): () => void {
 
 function isOriginActive(app: App, editor: Editor, view: MarkdownView, source: TFile): boolean {
 	return (
-		app.workspace.activeLeaf?.view === view &&
+		app.workspace.getActiveViewOfType(MarkdownView) === view &&
 		view.editor === editor &&
 		view.file === source &&
 		app.workspace.getActiveFile() === source &&

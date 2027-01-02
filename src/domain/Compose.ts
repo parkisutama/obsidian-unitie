@@ -76,7 +76,7 @@ export function ensureFrontmatter(
 		const name =
 			Object.keys(frontmatter).find((entry) => normalized(entry) === normalized(key)) ?? key;
 		const held = Object.hasOwn(frontmatter, name) ? frontmatter[name] : undefined;
-		const value = Array.isArray(initial) ? [...initial] : initial;
+		const value = typeof initial === "object" ? [...initial] : initial;
 		if (blank(held)) {
 			if (value !== undefined) frontmatter[name] = value;
 			else if (held === undefined) frontmatter[name] = list ? [] : null;
@@ -98,7 +98,7 @@ export function composeNote(
 	dictionary: Dictionary,
 	object: ObjectDefinition,
 	template: string,
-	yaml: { parse(text: string): unknown; stringify(value: unknown): string },
+	yaml: { parse: (text: string) => unknown; stringify: (value: unknown) => string },
 	resolve: (conflict: ComposeConflict) => "schema" | "template" | undefined,
 ): { markdown: string; conflicts: ComposeConflict[]; missing: string[] } {
 	const { frontmatter, body } = templateFrontmatter(template, yaml.parse);

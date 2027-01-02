@@ -3,6 +3,7 @@
 
 import { matchesType } from "./Audit";
 import type { StorageType } from "./Model";
+import { displayValue } from "./Values";
 
 export interface ValueCount {
 	readonly value: string;
@@ -68,13 +69,6 @@ function matches(storage: StorageType, value: unknown): boolean {
 	);
 }
 
-function display(value: unknown): string {
-	if (Array.isArray(value)) return value.map(display).join(", ");
-	return typeof value === "object" && value !== null
-		? JSON.stringify(value)
-		: String(value).normalize("NFC");
-}
-
 function counted(notes: readonly (readonly string[])[]): ValueCount[] {
 	const counts = new Map<string, number>();
 	for (const values of notes) {
@@ -115,7 +109,7 @@ function summary(storage: StorageType, notes: readonly (readonly unknown[])[]): 
 				unchecked: values.filter((value) => value === false).length,
 			};
 		default:
-			return { kind: "values", values: counted(notes.map((held) => held.map(display))) };
+			return { kind: "values", values: counted(notes.map((held) => held.map(displayValue))) };
 	}
 }
 
@@ -144,13 +138,13 @@ export function summarizeNoteValues(
 		const items = held
 			.flatMap((value) =>
 				many && Array.isArray(value)
-					? value.map((item) => ({ item, fits: matches(storage, item) }))
+					? value.map((item: unknown) => ({ item, fits: matches(storage, item) }))
 					: // A scalar where a list belongs does not match, whatever it holds.
 						[{ item: value, fits: !many && matches(storage, value) }],
 			)
 			.filter(({ item }) => !blank(item));
 		const fitting = items.filter(({ fits }) => fits).map(({ item }) => item);
-		const wrong = items.filter(({ fits }) => !fits).map(({ item }) => display(item));
+		const wrong = items.filter(({ fits }) => !fits).map(({ item }) => displayValue(item));
 		if (fitting.length) matching.push(fitting);
 		if (wrong.length) mismatched.push(wrong);
 	}
