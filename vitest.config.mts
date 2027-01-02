@@ -18,8 +18,8 @@ export default defineConfig({
 			provider: "v8",
 			include: ["src/**/*.ts", "scripts/**/*.mjs"],
 			reporter: ["text-summary", "lcov"],
-			// Measured across all source and scripts on 2027-01-01. Only raise these floors.
-			thresholds: { statements: 89, branches: 83, functions: 91, lines: 92 },
+			// Measured across all source and scripts on 2027-01-02. Only raise these floors.
+			thresholds: { statements: 92, branches: 84, functions: 93, lines: 94 },
 		},
 	},
 });

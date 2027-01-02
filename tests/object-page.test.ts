@@ -207,7 +207,7 @@ describe("object page", () => {
 	});
 
 	it("edits the object in place without undoing a later reorder", async () => {
-		const { root, buttons, formWith, order, payload, template } = render();
+		const { root, buttons, order, payload, template } = render();
 		template().value = "# Draft";
 		root.button("Edit object").fire("click");
 		expect(root.field("Object name").focused).toBe(true);

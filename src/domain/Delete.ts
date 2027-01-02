@@ -3,7 +3,7 @@
 
 import type { AuditNote } from "./Audit";
 import { templateFrontmatter } from "./Compose";
-import type { Dictionary, PropertyValue } from "./Model";
+import type { Dictionary } from "./Model";
 import { updateProperty } from "./Options";
 
 export interface ValueUsage {
@@ -76,8 +76,7 @@ export function valueUsage(
 			usages.some(
 				(usage) =>
 					usage.ref === propertyId &&
-					(usage.defaultOption === optionId ||
-						holds(usage.defaultValue as PropertyValue | undefined)),
+					(usage.defaultOption === optionId || holds(usage.defaultValue)),
 			)
 		)
 			objects.add(name);

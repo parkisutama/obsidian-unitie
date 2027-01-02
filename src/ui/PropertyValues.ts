@@ -19,6 +19,7 @@ import {
 	propertyForKey,
 	selectedValues,
 } from "../domain/Values";
+import { updateFrontmatter } from "../platform/Frontmatter";
 import { cssColor, renderColorDot } from "./ColorPicker";
 import { iconValue, openIconSearch, renderIcon } from "./IconPicker";
 import {
@@ -56,7 +57,7 @@ class Picker<T> extends FuzzySuggestModal<T> {
 	}
 
 	override open(): void {
-		openPicker = this;
+		openPicker = { close: () => this.close() };
 		super.open();
 	}
 
@@ -116,7 +117,7 @@ async function write(
 	if (focused?.closest(".metadata-property-value")) focused.blur();
 	button?.focus();
 	try {
-		await app.fileManager.processFrontMatter(file, (data) => chooseValue(data, property, value));
+		await updateFrontmatter(app, file, (data) => chooseValue(data, property, value));
 	} catch (error) {
 		refuse(file, error);
 	}

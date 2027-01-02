@@ -68,7 +68,7 @@ export function readPropertyTypes(app: App): Map<string, PropertyType> {
 	try {
 		const manager = typeManager(app);
 		if (typeof manager?.getAllProperties !== "function") return types;
-		const all: unknown = manager.getAllProperties();
+		const all = (manager.getAllProperties as () => unknown).call(manager);
 		if (typeof all !== "object" || all === null) return types;
 		for (const [key, entry] of Object.entries(all as Record<string, unknown>)) {
 			const { name, widget } = (entry ?? {}) as { name?: unknown; widget?: unknown };

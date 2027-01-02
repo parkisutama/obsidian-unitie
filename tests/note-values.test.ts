@@ -15,6 +15,13 @@ const counts = (values: readonly { value: string; notes: number }[]) =>
 	values.map(({ value, notes }) => [value, notes]);
 
 describe("summarizeNoteValues", () => {
+	it("reports mixed values in a list", () => {
+		expect(summarizeNoteValues("list", "k", [{ k: ["a", { b: 1 }] }])).toMatchObject({
+			values: [{ value: "a", notes: 1 }],
+			mismatched: [{ value: '{"b":1}', notes: 1 }],
+		});
+	});
+
 	it("counts the notes holding each text value, most used first, and the empty ones", () => {
 		const result = summarize("text", "b", "a", "b", "", null, "  ", 3, ["x", "y"]);
 		expect(result).toMatchObject({ noteCount: 8, empty: 3, kind: "values" });

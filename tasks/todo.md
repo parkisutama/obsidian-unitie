@@ -126,3 +126,15 @@ Lihat [handover dan kriteria penerimaan](handoff-T53.md). [Bukti dan keterbatasa
 
 - [x] T63 · Editor ikon dan pemilih nilai pada catatan (`3be791d`, `cdd523a`; merged `a60482d`; 679 tes gabungan lulus). [Serah terima](handoff-T63.md).
 - [x] T64 · Sanitasi SVG dan registrasi ikon dari folder vault (`fc3774f`, `0171214`; merged `da1c6f1`; 679 tes Unitie dan 1227 tes Unimian lulus; QA Obsidian 1.16.2 tercatat, 1.14.4/mobile/popout/pembaca layar belum). [Serah terima](handoff-T64.md).
+
+## 12 · Roadmap kualitas Univeritas
+
+Ikuti [rencana kualitas](../docs/specs/quality-roadmap/plan.md). Disetujui maintainer 2 Januari 2027.
+
+- [x] T65 · Maintainer · Standar bersama digabung ke `main` lewat [#5](https://github.com/parkisutama/obsidian-unitie/pull/5). PR Dependabot #3 belum diputuskan.
+- [x] T66 · K · Q3d · Hentikan pemuatan ikon sesudah Unitie dinonaktifkan ([#6](https://github.com/parkisutama/obsidian-unitie/pull/6)). Uji regresi gagal dengan 4 listener sebelum perbaikan. Seluruh gate lokal lulus.
+- [x] T67 · K · T66 · Q3d · Nilai dan callback tidak aman ([#6](https://github.com/parkisutama/obsidian-unitie/pull/6)). Tiga pengecualian disetujui. Uji popout lulus pada 1.16.3 ([QA](../docs/qa.md)).
+- [x] T68 · K · T66,T67,T71 · Naikkan batas cakupan menjadi 92/84/93/94 ([#6](https://github.com/parkisutama/obsidian-unitie/pull/6)). Lulus lokal dan di CI.
+- [ ] T69 · Maintainer · T65–T68,T71 · Uji native pada 1.14.4: desktop, popout dan seluler. Sebagian sudah lulus pada desktop 1.16.3.
+- [ ] T70 · Maintainer · Pasang ruleset tag dan perbarui register Univeritas.
+- [x] T71 · K · Semua penulisan frontmatter lewat `platform/Frontmatter.ts` ([#6](https://github.com/parkisutama/obsidian-unitie/pull/6)), dijaga `tests/architecture.test.ts`. Uji gagal pada dua berkas UI sebelum perbaikan. Seluruh gate lokal lulus.

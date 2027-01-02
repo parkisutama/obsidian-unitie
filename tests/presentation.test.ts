@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import type { PropertyDefinition } from "../src/domain/Model";
-import { presentValue, shownInBases } from "../src/domain/Presentation";
+import { presentValue, progressValue, shownInBases } from "../src/domain/Presentation";
 
 type Option = PropertyDefinition["options"][number];
 
@@ -118,6 +118,11 @@ describe("presentValue", () => {
 			result: { kind: "invalid", raw: "x" },
 		});
 		expect(presentValue(progress, null)).toEqual({ kind: "progress", result: { kind: "empty" } });
+	});
+
+	it("shows the content of an invalid progress value", () => {
+		expect(progressValue({ a: 1 })).toEqual({ kind: "invalid", raw: '{"a":1}' });
+		expect(progressValue([1, 2])).toEqual({ kind: "invalid", raw: "1, 2" });
 	});
 
 	it("formats long dates on the same day and rejects invalid or native dates", () => {

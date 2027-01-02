@@ -51,7 +51,7 @@ function setup() {
 		fileManager: {
 			generateMarkdownLink: (entry: TFile, from: string) => `[[${entry.path}|from ${from}]]`,
 		},
-		workspace: { activeLeaf: { view }, getActiveFile: () => source },
+		workspace: { getActiveViewOfType: () => view, getActiveFile: () => source },
 	};
 	return { app, editor, view, source, first, second };
 }

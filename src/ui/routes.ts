@@ -43,28 +43,28 @@ export interface PageMemory {
 
 export interface PageContext {
 	readonly app: App;
-	closeSettings?(): void;
-	snapshot(): Snapshot<Dictionary>;
-	icons(): IconReport;
+	closeSettings?: () => void;
+	snapshot: () => Snapshot<Dictionary>;
+	icons: () => IconReport;
 	/** Reloads the configured icon folder after a dictionary write, when available. */
-	syncIcons?(): Promise<void>;
+	syncIcons?: () => Promise<void>;
 	/** Commits the candidate; snapshot() returns the result afterwards. */
-	save(candidate: Dictionary): Promise<void>;
+	save: (candidate: Dictionary) => Promise<void>;
 	/**
 	 * Reads the stored dictionary again and commits change(latest). Returns false, writing nothing,
 	 * when change gives undefined.
 	 */
-	update(change: (latest: Dictionary) => Dictionary | undefined): Promise<boolean>;
+	update: (change: (latest: Dictionary) => Dictionary | undefined) => Promise<boolean>;
 	/** Drops what is kept for this page, drafts included. */
-	forget(): void;
+	forget: () => void;
 	/** Aborted once this page is left. */
 	readonly signal: AbortSignal;
-	go(route: Route): void;
+	go: (route: Route) => void;
 	/** Kept per route, so returning to a page can restore it. */
-	memory(): PageMemory;
+	memory: () => PageMemory;
 	/** The single primary button in the page header. Returns it, unless the page has been left. */
-	secondaryAction?(text: string, run: () => unknown): HTMLButtonElement | undefined;
-	action(text: string, run: () => unknown): HTMLElement | undefined;
+	secondaryAction?: (text: string, run: () => unknown) => HTMLButtonElement | undefined;
+	action: (text: string, run: () => unknown) => HTMLElement | undefined;
 }
 
 export const PAGE_TITLES = {

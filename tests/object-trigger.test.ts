@@ -8,7 +8,7 @@ vi.mock("obsidian", () => import("./helpers/obsidian"));
 
 import type { Dictionary } from "../src/domain/Model";
 import { objectTriggerRange, registerObjectTrigger } from "../src/ui/ObjectTrigger";
-import { FuzzySuggestModal } from "./helpers/obsidian";
+import { FuzzySuggestModal, MarkdownView } from "./helpers/obsidian";
 
 function editor(value: string, line: number, ch: number): Editor {
 	const lines = value.split("\n");
@@ -36,7 +36,7 @@ describe("object trigger", () => {
 		expect(objectTriggerRange(editor("text `inline @", 0, 14), "@")).toBeUndefined();
 	});
 
-	it("opens once per trigger keystroke and closes on lifecycle abort", () => {
+	it("opens once per trigger keystroke in an active Markdown view and closes on lifecycle abort", () => {
 		let listener: ((editor: Editor, info: unknown) => void) | undefined;
 		const source = { path: "Today.md", extension: "md" };
 		const typedEditor = {
@@ -50,6 +50,7 @@ describe("object trigger", () => {
 			replaceSelection() {},
 		};
 		const view = { file: source, editor: typedEditor };
+		let active: typeof view | null = null;
 		const offref = (ref: unknown) => {
 			expect(ref).toBe("event");
 		};
@@ -60,7 +61,7 @@ describe("object trigger", () => {
 			metadataCache: { getFileCache: () => undefined },
 			fileManager: { generateMarkdownLink: () => "[[note]]" },
 			workspace: {
-				activeLeaf: { view },
+				getActiveViewOfType: (type: unknown) => (type === MarkdownView ? active : null),
 				getActiveFile: () => source,
 				on: (_name: string, callback: (editor: Editor, info: unknown) => void) => {
 					listener = callback;
@@ -81,8 +82,13 @@ describe("object trigger", () => {
 			() => ({ enabled: true, symbol: "@" }),
 			lifecycle.signal,
 		);
+		FuzzySuggestModal.last = undefined;
+		listener?.(typedEditor as never, view);
+		expect(FuzzySuggestModal.last).toBeUndefined();
+		active = view;
 		listener!(typedEditor as never, view);
 		const opened = FuzzySuggestModal.last;
+		expect(opened?.isOpen).toBe(true);
 		listener!(typedEditor as never, view);
 		expect(FuzzySuggestModal.last).toBe(opened);
 		lifecycle.abort();
