@@ -225,7 +225,7 @@ Not checked: Obsidian 1.14.4 desktop, mobile, Unimian Map in a popout window, an
 
 ## Quality roadmap fixes (T66, T67, T71)
 
-Checked on desktop Obsidian 1.16.3 in Univault, 2 January 2027, with synthetic notes that were moved to Trash afterwards. Build of `44d8702`, installed with `pnpm run deploy`. Another session used the same vault at the time.
+Checked on desktop Obsidian 1.16.3 in Univault, 2 January 2027, with synthetic notes that were moved to Trash afterwards. Build of the code in [#6](https://github.com/parkisutama/obsidian-unitie/pull/6), installed with `pnpm run deploy`. Another session used the same vault at the time.
 
 | Check | Result |
 | --- | --- |

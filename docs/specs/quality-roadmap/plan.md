@@ -21,19 +21,19 @@ owner: Parkis Utama
 
 ## Progress
 
-Updated 2027-01-02 on `fix/q3d-lifecycle-and-values`, based on `316fce8`. Each fix has its own local commit. The maintainer approved this plan on 2027-01-02, including the three lint exceptions in Task 3. Nothing is pushed.
+Updated 2027-01-02. The maintainer approved this plan on 2027-01-02, including the three lint exceptions in Task 3.
 
 | Task | Register | Depends on | State |
 | --- | --- | --- | --- |
-| 1 Shared baseline | T65 | Univeritas baseline on its `main` | Waiting for the maintainer. The roadmap is not on the Univeritas `main` yet, so links from `AGENTS.md` would break |
-| 2 Stop work after unload | T66 | None | Done in `1e51900`. Confirmed natively against the released 0.0.1 |
-| 3 Unsafe values and callbacks | T67 | None | Done in `e538256`. Exceptions approved, popout check passed on 1.16.3 |
-| 4 Coverage floors | T68 | Tasks 2, 3 and 7 | Committed in `401c91c`. Hosted CI open |
+| 1 Shared baseline | T65 | Univeritas baseline on its `main` | Merged in [#5](https://github.com/parkisutama/obsidian-unitie/pull/5). Links to the roadmap stay broken until it is on the Univeritas `main` |
+| 2 Stop work after unload | T66 | None | Done in [#6](https://github.com/parkisutama/obsidian-unitie/pull/6). Confirmed natively against the released 0.0.1 |
+| 3 Unsafe values and callbacks | T67 | None | Done in [#6](https://github.com/parkisutama/obsidian-unitie/pull/6). Exceptions approved, popout check passed on 1.16.3 |
+| 4 Coverage floors | T68 | Tasks 2, 3 and 7 | Done in [#6](https://github.com/parkisutama/obsidian-unitie/pull/6), where Verify passes the new floors |
 | 5 Native acceptance | T69 | Tasks 1 to 4 and 7 | Partly done on desktop 1.16.3, see [QA](../../qa.md). 1.14.4 and mobile open |
 | 6 Release controls | T70 | None for the ruleset | Not started, maintainer |
-| 7 Vault write boundary | T71 | None | Done in `4640102` |
+| 7 Vault write boundary | T71 | None | Done in [#6](https://github.com/parkisutama/obsidian-unitie/pull/6) |
 
-| Measure, Node 24.24.0 on Linux | `316fce8` | `44d8702` |
+| Measure, Node 24.24.0 on Linux | `316fce8` | PR #6 |
 | --- | --- | --- |
 | Tests | 679 | 690 |
 | Coverage, statements / branches / functions / lines | 91.15 / 84.27 / 91.98 / 93.38 | 92.33 / 84.99 / 93.67 / 94.4 |
@@ -42,7 +42,7 @@ Updated 2027-01-02 on `fix/q3d-lifecycle-and-values`, based on `316fce8`. Each f
 | Biome warnings | 195 | 194 |
 | REUSE 3.3, CLI 6.3.0 | Not run | Compliant, 421 files |
 
-The gates in `verify` ran as separate parallel commands. Run `pnpm run verify` itself before pushing.
+Locally the `verify` gates ran as separate parallel commands. CI ran `pnpm run verify` itself on both PRs.
 
 ## Global Constraints
 

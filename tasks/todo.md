@@ -129,12 +129,12 @@ Lihat [handover dan kriteria penerimaan](handoff-T53.md). [Bukti dan keterbatasa
 
 ## 12 · Roadmap kualitas Univeritas
 
-Ikuti [rencana kualitas](../docs/specs/quality-roadmap/plan.md). Disetujui maintainer 2 Januari 2027. Commit masih lokal, belum dipush.
+Ikuti [rencana kualitas](../docs/specs/quality-roadmap/plan.md). Disetujui maintainer 2 Januari 2027.
 
-- [ ] T65 · Maintainer · Integrasikan standar bersama ke `main` dan putuskan PR Dependabot #3.
-- [x] T66 · K · Q3d · Hentikan pemuatan ikon sesudah Unitie dinonaktifkan (`1e51900`). Uji regresi gagal dengan 4 listener sebelum perbaikan. Seluruh gate lokal lulus.
-- [x] T67 · K · T66 · Q3d · Nilai dan callback tidak aman (`e538256`). Tiga pengecualian disetujui. Uji popout lulus pada 1.16.3 ([QA](../docs/qa.md)).
-- [ ] T68 · K · T66,T67,T71 · Naikkan batas cakupan menjadi 92/84/93/94 (`401c91c`). Gate lokal lulus. Menunggu CI.
+- [x] T65 · Maintainer · Standar bersama digabung ke `main` lewat [#5](https://github.com/parkisutama/obsidian-unitie/pull/5). PR Dependabot #3 belum diputuskan.
+- [x] T66 · K · Q3d · Hentikan pemuatan ikon sesudah Unitie dinonaktifkan ([#6](https://github.com/parkisutama/obsidian-unitie/pull/6)). Uji regresi gagal dengan 4 listener sebelum perbaikan. Seluruh gate lokal lulus.
+- [x] T67 · K · T66 · Q3d · Nilai dan callback tidak aman ([#6](https://github.com/parkisutama/obsidian-unitie/pull/6)). Tiga pengecualian disetujui. Uji popout lulus pada 1.16.3 ([QA](../docs/qa.md)).
+- [x] T68 · K · T66,T67,T71 · Naikkan batas cakupan menjadi 92/84/93/94 ([#6](https://github.com/parkisutama/obsidian-unitie/pull/6)). Lulus lokal dan di CI.
 - [ ] T69 · Maintainer · T65–T68,T71 · Uji native pada 1.14.4: desktop, popout dan seluler. Sebagian sudah lulus pada desktop 1.16.3.
 - [ ] T70 · Maintainer · Pasang ruleset tag dan perbarui register Univeritas.
-- [x] T71 · K · Semua penulisan frontmatter lewat `platform/Frontmatter.ts` (`4640102`), dijaga `tests/architecture.test.ts`. Uji gagal pada dua berkas UI sebelum perbaikan. Seluruh gate lokal lulus.
+- [x] T71 · K · Semua penulisan frontmatter lewat `platform/Frontmatter.ts` ([#6](https://github.com/parkisutama/obsidian-unitie/pull/6)), dijaga `tests/architecture.test.ts`. Uji gagal pada dua berkas UI sebelum perbaikan. Seluruh gate lokal lulus.
