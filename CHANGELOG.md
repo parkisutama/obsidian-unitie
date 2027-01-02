@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.2](https://github.com/parkisutama/obsidian-unitie/compare/0.0.1...0.0.2) (2027-01-02)
+
+
+### Bug fixes
+
+* harden Unitie lifecycle, value handling, and write boundary ([#6](https://github.com/parkisutama/obsidian-unitie/issues/6)) ([5f3ecc5](https://github.com/parkisutama/obsidian-unitie/commit/5f3ecc5a244cfe7c5b24c53cf8b054eaef37223d))
+
 ## [0.0.1](https://github.com/parkisutama/obsidian-unitie/compare/0.0.1...0.0.1) (2027-01-01)
 
 

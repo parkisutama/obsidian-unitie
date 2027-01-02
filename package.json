@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-unitie",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"description": "Define and document shared property schemas for your vault.",
 	"private": true,
 	"type": "module",
